@@ -4,7 +4,7 @@
  */
 
 // URL бэкенда (меняется при деплое)
-const API_BASE = localStorage.getItem('api_url') || 'http://localhost:8000';
+const API_BASE = localStorage.getItem('api_url') || 'https://potentiometric-memorisingly-chace.ngrok-free.dev';
 
 const api = {
     async request(method, path, body = null) {

@@ -1,0 +1,25 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Переменные окружения (секреты!)
+.env
+
+# Python кэш
+__pycache__/
+*.py[cod]
+*.pyo
+
+# База данных
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

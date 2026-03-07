@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALP — Aqbobek Learning Platform</title>
+    <meta name="description" content="Образовательная платформа для учеников IT-лицея">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+    <!-- ========== SPLASH SCREEN ========== -->
+    <div id="splash">
+        <!-- Animated particles -->
+        <div class="splash-particles" id="splash-particles"></div>
+
+        <!-- Orbit rings -->
+        <div class="splash-logo-wrap">
+            <div class="splash-orbit"></div>
+            <div class="splash-orbit"></div>
+            <div class="splash-orbit"></div>
+            <div class="splash-logo">⚛️</div>
+        </div>
+
+        <div class="splash-title">ALP</div>
+        <div class="splash-sub">Aqbobek Learning Platform</div>
+
+        <div class="splash-loader">
+            <div class="splash-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN APP ========== -->
+    <div id="app">
+
+        <!-- SCREEN: Registration -->
+        <div id="screen-registration" class="screen">
+            <div style="text-align:center; margin: 30px 0 20px;">
+                <div style="font-size:3rem; margin-bottom:12px;">📝</div>
+                <h1 class="title">Регистрация</h1>
+                <p class="subtitle">Заполни данные чтобы начать</p>
+            </div>
+
+            <div class="input-group">
+                <label>ФИО (Фамилия Имя Отчество)</label>
+                <input type="text" id="reg-fullname" class="input-field" placeholder="Иванов Иван Иванович">
+                <div id="err-fullname" class="error-text">Введите ФИО</div>
+            </div>
+
+            <div class="input-group">
+                <label>Класс</label>
+                <input type="text" id="reg-class" class="input-field" placeholder="9B">
+                <div id="err-class" class="error-text">Введите класс</div>
+            </div>
+
+            <div class="input-group">
+                <label>Никнейм</label>
+                <input type="text" id="reg-username" class="input-field" placeholder="cool_student">
+                <div id="err-username" class="error-text">Введите никнейм</div>
+            </div>
+
+            <button class="btn btn-primary" onclick="handleRegister()" style="margin-top: 8px;">
+                Отправить заявку
+            </button>
+        </div>
+
+        <!-- SCREEN: Waiting for moderation -->
+        <div id="screen-waiting" class="screen">
+            <div class="waiting-icon">⏳</div>
+            <h1 class="title" style="text-align:center;">Ожидание модерации</h1>
+            <p class="subtitle" style="text-align:center; max-width: 300px; margin: 8px auto;">
+                Твоя заявка отправлена. Модератор проверит данные и подтвердит регистрацию.
+            </p>
+            <button class="btn btn-secondary" onclick="initApp()" style="margin-top: 20px;">
+                🔄 Проверить статус
+            </button>
+        </div>
+
+        <!-- SCREEN: Menu -->
+        <div id="screen-menu" class="screen">
+            <h1 class="title" id="menu-greeting">Привет! 👋</h1>
+            <p class="subtitle">Чем займёмся сегодня?</p>
+
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showScreen('profile')">
+                    <div class="menu-icon">👤</div>
+                    <div class="menu-label">Профиль</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('subjects')">
+                    <div class="menu-icon">📚</div>
+                    <div class="menu-label">Предметы</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('analytics')">
+                    <div class="menu-icon">📊</div>
+                    <div class="menu-label">AI Аналитика</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('lab')">
+                    <div class="menu-icon">🧪</div>
+                    <div class="menu-label">Лаборатория</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('settings')" style="grid-column: span 2;">
+                    <div class="menu-icon">⚙️</div>
+                    <div class="menu-label">Настройки</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Profile -->
+        <div id="screen-profile" class="screen">
+            <button class="back-btn" onclick="showScreen('menu')">← Назад</button>
+
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span id="profile-avatar-text">?</span>
+                </div>
+                <h2 id="profile-name">—</h2>
+                <div class="profile-uid" id="profile-uid">ALP-????</div>
+            </div>
+
+            <div class="profile-info-row">
+                <span class="profile-info-label">Класс</span>
+                <span class="profile-info-value" id="profile-class">—</span>
+            </div>
+
+            <div class="profile-info-row">
+                <span class="profile-info-label">Никнейм</span>
+                <span class="profile-info-value" id="profile-username">—</span>
+            </div>
+
+            <button class="btn btn-secondary" onclick="changeUsername()" style="margin-top: 12px;">
+                ✏️ Сменить никнейм
+            </button>
+        </div>
+
+        <!-- SCREEN: Subjects -->
+        <div id="screen-subjects" class="screen">
+            <button class="back-btn" onclick="showScreen('menu')">← Назад</button>
+            <h1 class="title">Предметы</h1>
+            <p class="subtitle">Выбери предмет для изучения</p>
+            <div id="subjects-list"></div>
+        </div>
+
+        <!-- SCREEN: Lessons -->
+        <div id="screen-lessons" class="screen">
+            <button class="back-btn" onclick="showScreen('subjects')">← Назад</button>
+            <h1 class="title" id="lessons-title">Уроки</h1>
+            <p class="subtitle">Выбери урок</p>
+            <div id="lessons-list"></div>
+        </div>
+
+        <!-- SCREEN: Lesson Page -->
+        <div id="screen-lesson" class="screen">
+            <button class="back-btn" onclick="showScreen('lessons')">← Назад</button>
+            <div id="lesson-content"></div>
+        </div>
+
+        <!-- SCREEN: Quiz -->
+        <div id="screen-quiz" class="screen">
+            <button class="back-btn" onclick="showScreen('lesson')">← Выйти из теста</button>
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="quiz-progress-bar" style="width: 0%"></div>
+            </div>
+            <p id="quiz-counter"
+                style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">1 / 5</p>
+            <div id="quiz-question" class="quiz-question"></div>
+            <div id="quiz-options"></div>
+        </div>
+
+        <!-- SCREEN: AI Analytics -->
+        <div id="screen-analytics" class="screen">
+            <button class="back-btn" onclick="showScreen('menu')">← Назад</button>
+            <h1 class="title">📊 AI Аналитика</h1>
+            <p class="subtitle">Твой прогресс и знания</p>
+            <div id="analytics-content"></div>
+        </div>
+
+        <!-- SCREEN: Laboratory -->
+        <div id="screen-lab" class="screen">
+            <button class="back-btn" onclick="showScreen('menu')">← Назад</button>
+            <h1 class="title">🧪 Лаборатория</h1>
+            <p class="subtitle">Выбери два элемента и посмотри реакцию</p>
+
+            <div class="lab-container">
+                <div class="lab-elements" id="lab-elements">
+                    <div class="lab-element" onclick="selectElement(this, 'Na')">
+                        <div class="symbol" style="color:#fbbf24">Na</div>
+                        <div class="name">Натрий</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'Cl')">
+                        <div class="symbol" style="color:#4ade80">Cl</div>
+                        <div class="name">Хлор</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'H')">
+                        <div class="symbol" style="color:#60a5fa">H</div>
+                        <div class="name">Водород</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'O')">
+                        <div class="symbol" style="color:#ef4444">O</div>
+                        <div class="name">Кислород</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'Fe')">
+                        <div class="symbol" style="color:#a0a0b8">Fe</div>
+                        <div class="name">Железо</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'S')">
+                        <div class="symbol" style="color:#a78bfa">S</div>
+                        <div class="name">Сера</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'Ca')">
+                        <div class="symbol" style="color:#f0f0f5">Ca</div>
+                        <div class="name">Кальций</div>
+                    </div>
+                    <div class="lab-element" onclick="selectElement(this, 'K')">
+                        <div class="symbol" style="color:#fb923c">K</div>
+                        <div class="name">Калий</div>
+                    </div>
+                </div>
+
+                <!-- Reaction zone with beakers -->
+                <div class="lab-reaction-zone" id="lab-reaction-zone">
+                    <div class="lab-beakers" id="lab-beakers"></div>
+                </div>
+
+                <button class="lab-mix-btn disabled" id="lab-mix-btn" onclick="mixElements()">
+                    ⚗️ Смешать
+                </button>
+
+                <div id="lab-result" class="lab-result"></div>
+            </div>
+        </div>
+
+        <!-- SCREEN: Settings -->
+        <div id="screen-settings" class="screen">
+            <button class="back-btn" onclick="showScreen('menu')">← Назад</button>
+            <h1 class="title">⚙️ Настройки</h1>
+            <p class="subtitle">Персонализируй платформу</p>
+
+            <div class="setting-row">
+                <span class="setting-label">🌙 Тёмная тема</span>
+                <div id="theme-toggle" class="toggle active" onclick="toggleTheme()"></div>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">🌐 Язык</span>
+                <div class="select-group">
+                    <button class="select-btn lang-btn active" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+                    <button class="select-btn lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
+
+            <div class="app-version">
+                <p>ALP v1.0 — Aqbobek Learning Platform</p>
+                <p>Made with ❤️ by Hasan & Yerkenaz</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

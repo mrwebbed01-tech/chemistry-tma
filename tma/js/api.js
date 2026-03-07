@@ -10,7 +10,10 @@ const api = {
     async request(method, path, body = null) {
         const opts = {
             method,
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true' // Bypass ngrok HTML warning
+            },
         };
         if (body) opts.body = JSON.stringify(body);
 
